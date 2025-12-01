@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nano Banana Pro Prompt Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .banana-icon {
+            font-size: 3em;
+            animation: swing 2s ease-in-out infinite;
+        }
+
+        @keyframes swing {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        select, input[type="number"] {
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .generate-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-bottom: 30px;
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .generate-btn:active {
+            transform: translateY(0);
+        }
+
+        .output {
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            min-height: 150px;
+            position: relative;
+        }
+
+        .output h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .prompt-text {
+            color: #333;
+            line-height: 1.8;
+            font-size: 1.1em;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 8px 15px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: background 0.3s;
+        }
+
+        .copy-btn:hover {
+            background: #5568d3;
+        }
+
+        .copied {
+            background: #28a745 !important;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: #999;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="banana-icon">🍌</div>
+            <h1>Nano Banana Pro</h1>
+            <p>Prompt Generator</p>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <label for="style">Style:</label>
+                <select id="style">
+                    <option value="professional">Professional</option>
+                    <option value="creative">Creative</option>
+                    <option value="technical">Technical</option>
+                    <option value="casual">Casual</option>
+                    <option value="academic">Academic</option>
+                    <option value="humorous">Humorous</option>
+                    <option value="poetic">Poetic</option>
+                    <option value="minimalist">Minimalist</option>
+                    <option value="dramatic">Dramatic</option>
+                    <option value="inspirational">Inspirational</option>
+                    <option value="storytelling">Storytelling</option>
+                    <option value="scientific">Scientific</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="task">Task Type:</label>
+                <select id="task">
+                    <option value="writing">Writing</option>
+                    <option value="coding">Coding</option>
+                    <option value="analysis">Analysis</option>
+                    <option value="design">Design</option>
+                    <option value="brainstorming">Brainstorming</option>
+                    <option value="teaching">Teaching</option>
+                    <option value="marketing">Marketing</option>
+                    <option value="debugging">Debugging</option>
+                    <option value="research">Research</option>
+                    <option value="planning">Planning</option>
+                    <option value="summarizing">Summarizing</option>
+                    <option value="translating">Translating</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="complexity">Complexity:</label>
+                <select id="complexity">
+                    <option value="eli5">ELI5 (Explain Like I'm 5)</option>
+                    <option value="beginner">Beginner</option>
+                    <option value="simple">Simple</option>
+                    <option value="moderate">Moderate</option>
+                    <option value="intermediate">Intermediate</option>
+                    <option value="advanced">Advanced</option>
+                    <option value="expert">Expert</option>
+                    <option value="phd">PhD Level</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="length">Output Length:</label>
+                <select id="length">
+                    <option value="tweet">Tweet (280 chars)</option>
+                    <option value="brief">Brief (1 paragraph)</option>
+                    <option value="short">Short (2-3 paragraphs)</option>
+                    <option value="medium">Medium (1 page)</option>
+                    <option value="detailed">Detailed (2-3 pages)</option>
+                    <option value="comprehensive">Comprehensive (5+ pages)</option>
+                    <option value="book">Book Chapter</option>
+                </select>
+            </div>
+        </div>
+
+        <button class="generate-btn" onclick="generatePrompt()">
+            🍌 Generate Prompt
+        </button>
+
+        <div class="output">
+            <h3>Generated Prompt:</h3>
+            <button class="copy-btn" onclick="copyPrompt()" id="copyBtn" style="display: none;">Copy</button>
+            <div class="prompt-text" id="promptOutput">
+                <div class="empty-state">Click the button above to generate your prompt!</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const prompts = {
+            writing: {
+                professional: "Create a well-structured {length} document that maintains a formal tone and adheres to industry standards.",
+                creative: "Write an imaginative and engaging {length} piece that captivates readers with unique perspectives and vivid descriptions.",
+                technical: "Develop a precise {length} technical document with clear specifications and accurate terminology.",
+                casual: "Compose a friendly and approachable {length} piece that connects with readers in an informal way.",
+                academic: "Produce a scholarly {length} work with proper citations and rigorous analysis.",
+                humorous: "Craft a witty and entertaining {length} piece that uses humor to engage and delight readers.",
+                poetic: "Compose a lyrical {length} piece with metaphorical language and rhythmic flow.",
+                minimalist: "Write a concise, stripped-down {length} piece using only essential words and ideas.",
+                dramatic: "Create an emotionally charged {length} narrative with tension and compelling storytelling.",
+                inspirational: "Develop an uplifting and motivating {length} piece that empowers and encourages readers.",
+                storytelling: "Weave a captivating {length} narrative with characters, plot, and engaging story elements.",
+                scientific: "Compose an objective, evidence-based {length} document using empirical data and research methodology."
+            },
+            coding: {
+                professional: "Develop clean, maintainable code following best practices and industry standards for a {length} implementation.",
+                creative: "Build an innovative solution with elegant algorithms and creative approaches for a {length} project.",
+                technical: "Engineer a robust, optimized system with comprehensive documentation for a {length} technical solution.",
+                casual: "Code up a functional and user-friendly solution with clear comments for a {length} program.",
+                academic: "Implement a theoretically sound algorithm with detailed complexity analysis for a {length} academic project.",
+                humorous: "Create entertaining code with playful variable names and witty comments for a {length} fun project.",
+                poetic: "Write elegant, expressive code that flows beautifully for a {length} artistic implementation.",
+                minimalist: "Build a lean, efficient solution with minimal dependencies for a {length} streamlined program.",
+                dramatic: "Develop high-stakes, mission-critical code for a {length} intense production system.",
+                inspirational: "Create empowering, well-documented code that teaches and motivates for a {length} learning project.",
+                storytelling: "Build an interactive, narrative-driven application for a {length} story-based program.",
+                scientific: "Implement rigorously tested, research-grade code for a {length} scientific computing project."
+            },
+            analysis: {
+                professional: "Conduct a thorough {length} analysis with actionable insights and strategic recommendations.",
+                creative: "Perform an innovative {length} examination that reveals unexpected patterns and fresh perspectives.",
+                technical: "Execute a data-driven {length} analysis with statistical rigor and quantitative methods.",
+                casual: "Break down the key points in a {length} easy-to-understand analysis.",
+                academic: "Undertake a scholarly {length} investigation with peer-reviewed methodology and critical evaluation.",
+                humorous: "Deliver an entertaining {length} analysis that makes complex topics fun and accessible.",
+                poetic: "Present a flowing, metaphor-rich {length} analysis with artistic interpretation.",
+                minimalist: "Provide a focused, no-fluff {length} analysis highlighting only critical insights.",
+                dramatic: "Unveil compelling findings in a {length} high-impact analysis with urgent implications.",
+                inspirational: "Reveal transformative insights in an uplifting {length} analysis that sparks positive change.",
+                storytelling: "Present findings through a narrative {length} analysis that weaves data into a compelling story.",
+                scientific: "Execute a rigorous {length} analysis using validated research methods and statistical significance testing."
+            },
+            design: {
+                professional: "Design a polished, brand-aligned solution with {length} specifications and user-centered principles.",
+                creative: "Conceptualize a bold, artistic design with {length} details that pushes creative boundaries.",
+                technical: "Architect a systematic design with {length} technical specifications and scalability considerations.",
+                casual: "Sketch out a friendly, intuitive design with {length} user-friendly features.",
+                academic: "Formulate a research-based design with {length} theoretical framework and empirical validation.",
+                humorous: "Create a playful, delightful design with {length} fun and quirky elements.",
+                poetic: "Envision an aesthetically harmonious design with {length} artistic and flowing elements.",
+                minimalist: "Craft a clean, uncluttered design with {length} essential features and white space.",
+                dramatic: "Design a bold, attention-grabbing solution with {length} impactful visual elements.",
+                inspirational: "Create an empowering, uplifting design with {length} motivational and positive elements.",
+                storytelling: "Design an immersive, narrative-driven experience with {length} story-based interactions.",
+                scientific: "Develop an evidence-based design with {length} human factors research and usability testing."
+            },
+            brainstorming: {
+                professional: "Generate strategic ideas for {length} business solutions with market viability assessment.",
+                creative: "Ideate wildly innovative concepts for {length} out-of-the-box solutions without constraints.",
+                technical: "Propose technically feasible ideas for {length} implementation-ready solutions.",
+                casual: "Come up with fun, practical ideas for {length} approachable solutions.",
+                academic: "Develop evidence-based concepts for {length} research-validated solutions.",
+                humorous: "Dream up entertaining and unconventional ideas for {length} amusing solutions.",
+                poetic: "Imagine beautifully abstract concepts for {length} artistically inspired solutions.",
+                minimalist: "Suggest simple, elegant ideas for {length} streamlined solutions.",
+                dramatic: "Conceive bold, game-changing ideas for {length} revolutionary solutions.",
+                inspirational: "Envision transformative ideas for {length} world-changing solutions.",
+                storytelling: "Create narrative-driven concepts for {length} story-based solutions.",
+                scientific: "Hypothesize testable ideas for {length} research-oriented solutions."
+            },
+            teaching: {
+                professional: "Develop a structured {length} lesson plan with clear learning objectives and assessment criteria.",
+                creative: "Design an engaging {length} learning experience with interactive and imaginative activities.",
+                technical: "Create a systematic {length} tutorial with step-by-step instructions and technical accuracy.",
+                casual: "Put together a friendly {length} guide that makes learning enjoyable and accessible.",
+                academic: "Construct a pedagogically sound {length} curriculum with educational theory and best practices.",
+                humorous: "Craft an entertaining {length} lesson that uses humor to enhance learning and retention.",
+                poetic: "Compose an inspiring {length} educational piece with memorable metaphors and imagery.",
+                minimalist: "Design a focused {length} teaching module covering only the essential concepts.",
+                dramatic: "Create a captivating {length} lesson that hooks learners with compelling examples.",
+                inspirational: "Develop a motivating {length} learning experience that empowers students to excel.",
+                storytelling: "Build a narrative-based {length} lesson that teaches through engaging stories.",
+                scientific: "Design an evidence-based {length} educational program using learning science research."
+            },
+            marketing: {
+                professional: "Create a strategic {length} marketing campaign with ROI metrics and target audience analysis.",
+                creative: "Develop a buzz-worthy {length} campaign with viral potential and memorable branding.",
+                technical: "Design a data-driven {length} marketing strategy with analytics and conversion optimization.",
+                casual: "Put together a relatable {length} marketing approach that connects authentically with customers.",
+                academic: "Formulate a research-backed {length} marketing plan with consumer behavior theory.",
+                humorous: "Craft an entertaining {length} campaign that uses humor to create brand affinity.",
+                poetic: "Create an emotionally resonant {length} marketing message with beautiful storytelling.",
+                minimalist: "Design a clean, direct {length} campaign that communicates value simply.",
+                dramatic: "Launch a high-impact {length} campaign that creates urgency and excitement.",
+                inspirational: "Develop an uplifting {length} brand message that aligns with customer values.",
+                storytelling: "Build a narrative-driven {length} campaign that tells your brand's story.",
+                scientific: "Create an evidence-based {length} marketing strategy using A/B testing and behavioral data."
+            },
+            debugging: {
+                professional: "Systematically troubleshoot with a {length} diagnostic approach following debugging best practices.",
+                creative: "Think outside the box to solve bugs with {length} unconventional debugging techniques.",
+                technical: "Perform deep technical analysis with {length} systematic investigation of root causes.",
+                casual: "Walk through the problem step-by-step with a {length} friendly debugging session.",
+                academic: "Apply formal debugging methodology with {length} theoretical framework and analysis.",
+                humorous: "Hunt down bugs with a {length} entertaining approach that keeps spirits high.",
+                poetic: "Unravel the mystery of errors with {length} elegant problem-solving.",
+                minimalist: "Focus on the core issue with {length} efficient, no-nonsense debugging.",
+                dramatic: "Tackle critical bugs with {length} high-stakes troubleshooting and urgency.",
+                inspirational: "Turn debugging challenges into learning opportunities with {length} growth mindset approach.",
+                storytelling: "Narrate the debugging journey with {length} detective-style investigation.",
+                scientific: "Apply hypothesis-driven debugging with {length} controlled testing and validation."
+            },
+            research: {
+                professional: "Conduct thorough research with {length} industry-standard methodology and reliable sources.",
+                creative: "Explore innovative research angles with {length} unique perspectives and unconventional sources.",
+                technical: "Perform technical research with {length} precise data collection and analysis methods.",
+                casual: "Gather information with a {length} accessible research approach that's easy to follow.",
+                academic: "Execute scholarly research with {length} peer-reviewed sources and rigorous methodology.",
+                humorous: "Research with an entertaining twist using {length} engaging and fun fact-finding.",
+                poetic: "Explore topics with {length} thoughtful, reflective research and artistic interpretation.",
+                minimalist: "Conduct focused research with {length} essential findings and core insights only.",
+                dramatic: "Uncover compelling evidence with {length} high-impact research and surprising discoveries.",
+                inspirational: "Research transformative ideas with {length} hopeful and forward-thinking investigation.",
+                storytelling: "Present research findings through {length} narrative-driven exploration.",
+                scientific: "Execute rigorous research with {length} controlled methodology and empirical validation."
+            },
+            planning: {
+                professional: "Develop a strategic {length} plan with milestones, deliverables, and success metrics.",
+                creative: "Design an innovative {length} roadmap with flexible, adaptive planning approaches.",
+                technical: "Create a detailed {length} project plan with technical specifications and dependencies.",
+                casual: "Sketch out a practical {length} plan that's easy to follow and implement.",
+                academic: "Formulate a research-based {length} planning framework with theoretical foundation.",
+                humorous: "Draft an entertaining {length} plan that makes planning fun and engaging.",
+                poetic: "Envision a harmonious {length} plan with flowing phases and balanced elements.",
+                minimalist: "Outline a streamlined {length} plan focusing on critical path items only.",
+                dramatic: "Create an ambitious {length} plan with bold goals and transformative objectives.",
+                inspirational: "Develop an empowering {length} plan that motivates action and positive change.",
+                storytelling: "Present a narrative {length} plan that tells the journey from start to finish.",
+                scientific: "Design an evidence-based {length} plan using project management research and best practices."
+            },
+            summarizing: {
+                professional: "Produce a polished {length} summary with key points and actionable takeaways.",
+                creative: "Craft an engaging {length} summary that captures essence creatively.",
+                technical: "Generate a precise {length} summary with technical accuracy and important details.",
+                casual: "Write a friendly {length} summary that's quick and easy to digest.",
+                academic: "Create a scholarly {length} summary with critical analysis and main arguments.",
+                humorous: "Deliver an entertaining {length} summary that makes information fun to absorb.",
+                poetic: "Compose a lyrical {length} summary with beautiful language and flow.",
+                minimalist: "Provide a ultra-concise {length} summary with only the essentials.",
+                dramatic: "Present a compelling {length} summary highlighting the most impactful points.",
+                inspirational: "Offer an uplifting {length} summary that emphasizes positive insights.",
+                storytelling: "Create a narrative {length} summary that tells the core story.",
+                scientific: "Produce an objective {length} summary with data-driven key findings."
+            },
+            translating: {
+                professional: "Translate with {length} precision maintaining formal tone and cultural appropriateness.",
+                creative: "Translate with {length} artistic interpretation capturing spirit and emotion.",
+                technical: "Translate with {length} technical accuracy preserving specialized terminology.",
+                casual: "Translate with {length} natural, conversational flow for everyday use.",
+                academic: "Translate with {length} scholarly precision and linguistic rigor.",
+                humorous: "Translate with {length} humor and wit, adapting jokes and wordplay.",
+                poetic: "Translate with {length} lyrical beauty preserving rhythm and metaphor.",
+                minimalist: "Translate with {length} simple, clear language using basic vocabulary.",
+                dramatic: "Translate with {length} emotional intensity and powerful expression.",
+                inspirational: "Translate with {length} uplifting and motivational tone.",
+                storytelling: "Translate with {length} narrative flow preserving plot and character voice.",
+                scientific: "Translate with {length} scientific accuracy maintaining technical definitions."
+            }
+        };
+
+        const complexityModifiers = {
+            eli5: "Explain it so simply that a 5-year-old could understand it.",
+            beginner: "Make it perfect for someone just starting out with no prior knowledge.",
+            simple: "Keep it straightforward and accessible to beginners.",
+            moderate: "Include intermediate-level details and considerations.",
+            intermediate: "Assume solid foundational knowledge and include more nuanced concepts.",
+            advanced: "Incorporate sophisticated techniques and nuanced understanding.",
+            expert: "Apply cutting-edge methods and comprehensive expertise.",
+            phd: "Use doctoral-level depth with theoretical frameworks and research-grade rigor."
+        };
+
+        function generatePrompt() {
+            const style = document.getElementById('style').value;
+            const task = document.getElementById('task').value;
+            const complexity = document.getElementById('complexity').value;
+            const length = document.getElementById('length').value;
+
+            let prompt = prompts[task][style].replace('{length}', length);
+            prompt += " " + complexityModifiers[complexity];
+
+            const output = document.getElementById('promptOutput');
+            output.innerHTML = prompt;
+            output.classList.remove('empty-state');
+            
+            document.getElementById('copyBtn').style.display = 'block';
+        }
+
+        function copyPrompt() {
+            const promptText = document.getElementById('promptOutput').textContent;
+            navigator.clipboard.writeText(promptText).then(() => {
+                const btn = document.getElementById('copyBtn');
+                const originalText = btn.textContent;
+                btn.textContent = 'Copied!';
+                btn.classList.add('copied');
+                
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.classList.remove('copied');
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
